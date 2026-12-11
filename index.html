@@ -1,0 +1,39 @@
+<!-- ปุ่มลัดเปิดหน้าแอดมิน (มุมขวาล่าง หรือเอาไปซ่อนในหน้าโปรไฟล์ก็ได้) -->
+<button onclick="openAdminPanel()" style="position:fixed; bottom:80px; right:15px; background:#ef4444; color:white; border:none; padding:10px 15px; border-radius:20px; font-weight:bold; z-index:999; box-shadow: 0 4px 10px rgba(0,0,0,0.3);">
+  🛠️ แอดมิน
+</button>
+
+<!-- หน้าต่างจัดการระบบแอดมิน -->
+<div id="adminModal" style="display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.85); z-index:1000; overflow-y:auto; padding:20px; box-sizing:border-box; color:white;">
+  <div style="background:#1e1e2e; max-width:500px; margin:auto; padding:20px; border-radius:16px; border:1px solid #333;">
+    
+    <div style="display:flex; justify-content:space-between; align-items:center; border-bottom:1px solid #333; padding-bottom:10px;">
+      <h3 style="margin:0; color:#fbbf24;">🛠️ ระบบจัดการหลังบ้าน</h3>
+      <button onclick="closeAdminPanel()" style="background:#333; color:white; border:none; padding:5px 12px; border-radius:8px; cursor:pointer;">ปิด ✕</button>
+    </div>
+
+    <!-- ส่วนที่ 1: ปรับยอดเครดิตให้ลูกค้า -->
+    <div style="margin-top:15px; background:#27273a; padding:15px; border-radius:12px;">
+      <h4 style="margin-top:0; color:#38bdf8;">💰 ปรับยอดเงิน / เติมเครดิต</h4>
+      <label style="font-size:13px; color:#ccc;">เบอร์โทร หรือ ID ลูกค้า:</label>
+      <input type="text" id="adminTargetUser" placeholder="เช่น 2097324330" style="width:100%; padding:10px; margin:5px 0 10px 0; border-radius:8px; border:1px solid #444; background:#151521; color:white; box-sizing:border-box;">
+      
+      <label style="font-size:13px; color:#ccc;">จำนวนเงิน (กีบ) *ใส่เครื่องหมาย - เพื่อหักเงิน:</label>
+      <input type="number" id="adminCreditAmount" placeholder="เช่น 50000 หรือ -20000" style="width:100%; padding:10px; margin:5px 0 12px 0; border-radius:8px; border:1px solid #444; background:#151521; color:white; box-sizing:border-box;">
+      
+      <button onclick="adminAdjustCredit()" style="width:100%; padding:12px; background:#10b981; color:white; border:none; border-radius:8px; font-weight:bold; cursor:pointer;">
+        ✅ ยืนยันการปรับยอดเงิน
+      </button>
+    </div>
+
+    <!-- ส่วนที่ 2: รายการออเดอร์รอดำเนินการ -->
+    <div style="margin-top:20px;">
+      <h4 style="margin-bottom:10px; color:#f472b6;">📋 รายการออเดอร์ทั้งหมด</h4>
+      <div id="adminOrderList" style="display:flex; flex-direction:column; gap:10px;">
+        <!-- รายการออเดอร์จะถูกสร้างอัตโนมัติจาก app.js -->
+      </div>
+    </div>
+
+  </div>
+</div>
+
